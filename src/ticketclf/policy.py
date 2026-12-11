@@ -32,12 +32,12 @@ def review_decision(
         reasons.append("predicted high priority: confirm impact before acting")
     if queue in SENSITIVE_QUEUES:
         reasons.append(f"sensitive queue ({queue})")
-    for name, conf, thr in (("category", queue_confidence, queue_threshold), ("priority", priority_confidence, priority_threshold)):
+    for name, conf, thr in (("queue", queue_confidence, queue_threshold), ("priority", priority_confidence, priority_threshold)):
         if thr > 1:
             # no confidence level reached the target accuracy on validation data
             reasons.append(f"{name} predictions always need review (no confidence level met the accuracy target)")
         elif conf < thr:
-            reasons.append(f"low {name} confidence ({conf:.0%} < {thr:.0%})")
+            reasons.append(f"low {name} confidence ({conf:.0%}; suggestions below {thr:.0%} are reviewed)")
     return {
         "needs_review": bool(reasons),
         "review_reasons": reasons,

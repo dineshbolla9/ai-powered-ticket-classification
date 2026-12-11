@@ -10,6 +10,22 @@ Maintained by **Dinesh Bolla** ([@dineshbolla9](https://github.com/dineshbolla9)
 > performs on that data, not how it would perform on a real service desk. It must not be used to close or
 > answer customer tickets without a person approving them.
 
+## Verenta Ticket Triage: the web product
+
+This repository also contains **Verenta Ticket Triage**, a multi-tenant web product built on the same
+method. Because the public dataset is licensed for non-commercial use only, the product ships with **no
+pre-trained model**: each organisation uploads its own labelled ticket history, trains its own model
+versions, reads their evaluation against a baseline, and decides whether to activate one. New tickets
+(browser, CSV batch or REST API) get a suggested queue and priority with evidence and similar tickets;
+uncertain, high-priority and security-related tickets go to a review queue, and confirmed decisions become
+training data for the next version. Readiness: **development**, not deployed.
+See [docs/saas/SERVICE.md](docs/saas/SERVICE.md) and [docs/saas/SECURITY.md](docs/saas/SECURITY.md).
+
+```bash
+cp .env.example .env    # set POSTGRES_PASSWORD and APP_SECRET_KEY
+docker compose --profile service up --build    # http://localhost:3100
+```
+
 ## The business problem
 
 Service desks spend time reading each new ticket to decide which team should handle it and how urgent it
@@ -78,9 +94,13 @@ The sentence-embedding and fine-tuning steps need PyTorch: `pip install -r requi
 
 ## Testing
 
-`pytest` runs 43 tests on the committed 920-row sample: text cleaning, leakage-safe splitting, rules and
-review policy, training and saved-model round trips, API and CLI. CI also reproduces the full pipeline
-on the real dataset (classic models), runs `ruff` and `pip-audit`, and builds the Docker image.
+`pytest` runs 55 tests: 44 on the committed 920-row sample (text cleaning, leakage-safe splitting, rules
+and review policy, training and saved-model round trips, API and CLI) and 11 for the web product's API and
+column mapping, which need PostgreSQL (`docker compose --profile service up -d db`, or set
+`TEST_DATABASE_ADMIN_URL`; they are skipped locally without it). `pytest packages/saas-core/tests` runs the
+27 tests of the shared accounts and organisations package. CI runs all of them against PostgreSQL,
+reproduces the full pipeline on the real dataset (classic models), checks the database migrations, runs
+`ruff`, `pip-audit` and `npm audit`, builds the web app and builds the Docker images.
 
 ## Data and licences
 

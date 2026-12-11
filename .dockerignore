@@ -10,3 +10,6 @@ mlruns
 docs
 **/__pycache__
 .env
+web
+packages/saas-core/tests
+.claude

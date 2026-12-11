@@ -38,6 +38,9 @@ CHUNK = 1024 * 1024
 LABEL = Field(min_length=1, max_length=120)
 
 
+TicketStatus = Literal["unclassified", "needs_review", "suggested", "confirmed"]
+
+
 # ---- schemas ---------------------------------------------------------------------------------------
 
 
@@ -566,12 +569,10 @@ def build_router(core: Core, svc: ServiceSettings) -> APIRouter:
             )
         return stmt
 
-    Status = Literal["unclassified", "needs_review", "suggested", "confirmed"]
-
     @r.get("/{ws_id}/tickets")
     async def list_tickets(
         ws_id: uuid.UUID,
-        status: Status | None = None,
+        status: TicketStatus | None = None,
         queue: str | None = Query(default=None, max_length=120),
         priority: str | None = Query(default=None, max_length=120),
         q: str | None = Query(default=None, max_length=200),
@@ -590,7 +591,7 @@ def build_router(core: Core, svc: ServiceSettings) -> APIRouter:
     async def export_tickets(
         ws_id: uuid.UUID,
         request: Request,
-        status: Status | None = None,
+        status: TicketStatus | None = None,
         ctx: OrgContext = ctx_dep("data:read"),
         session: AsyncSession = session_dep,
     ):

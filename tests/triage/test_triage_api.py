@@ -170,6 +170,15 @@ async def test_batch_classification_skips_and_reports_empty_rows(alice, work):
     page = (await alice.client.get(f"{base}/tickets", params={"q": "VPN"})).json()
     assert page["total"] == 1 and page["items"][0]["external_id"] == "INC1" and page["items"][0]["source"] == "batch"
     assert (await alice.client.get(f"{base}/tickets", params={"q": "100%"})).json()["total"] == 0  # wildcard is literal
+    by_status = {}
+    for st in ("unclassified", "needs_review", "suggested", "confirmed"):
+        r = await alice.client.get(f"{base}/tickets", params={"status": st, "page": 1, "page_size": 1})
+        assert r.status_code == 200
+        by_status[st] = r.json()["total"]
+    assert sum(by_status.values()) == 2 and by_status["unclassified"] == 0
+    assert (await alice.client.get(f"{base}/tickets", params={"status": "bogus"})).status_code == 422
+    export = await alice.client.get(f"{base}/tickets/export.csv", params={"status": "needs_review"})
+    assert export.status_code == 200 and len(export.text.strip().splitlines()) == 1 + by_status["needs_review"]
     assert (await alice.client.post(f"{base}/datasets/{ds['id']}/classify")).status_code == 409  # not twice
 
 

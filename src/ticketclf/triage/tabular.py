@@ -45,6 +45,8 @@ def read_table(path: Path) -> pd.DataFrame:
 
 
 def suggest_mapping(columns: list[str]) -> dict[str, str]:
+    """Suggest a column per field: exact synonym matches first, then a column whose name contains a synonym as
+    a whole word (e.g. "Assigned Team" for queue). Only a suggestion: a person confirms the mapping."""
     by_norm = {_norm(c): c for c in columns}
     out: dict[str, str] = {}
     used: set[str] = set()
@@ -55,7 +57,21 @@ def suggest_mapping(columns: list[str]) -> dict[str, str]:
                 out[field] = col
                 used.add(col)
                 break
+    for field in FIELDS:
+        if field in out:
+            continue
+        for syn in SYNONYMS[field]:
+            if syn in _TOO_GENERIC:
+                continue
+            hits = [c for n, c in by_norm.items() if c not in used and f" {_norm(syn)} " in f" {n} "]
+            if len(hits) == 1:
+                out[field] = hits[0]
+                used.add(hits[0])
+                break
     return out
+
+
+_TOO_GENERIC = {"id", "number", "key", "text", "group", "content", "message"}
 
 
 def validate_mapping(mapping: dict[str, str], columns: list[str], kind: str) -> None:

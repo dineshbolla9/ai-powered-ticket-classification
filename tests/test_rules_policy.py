@@ -29,7 +29,7 @@ def test_policy_security_high_priority_hr_and_low_confidence_are_reviewed():
     assert any("security" in r for r in _decide(text="we think the account was compromised by phishing")["review_reasons"])
     assert any("high priority" in r for r in _decide(priority="high")["review_reasons"])
     assert any("sensitive" in r for r in _decide(queue="Human Resources")["review_reasons"])
-    assert any("category confidence" in r for r in _decide(qc=0.3)["review_reasons"])
+    assert any("queue confidence" in r for r in _decide(qc=0.3)["review_reasons"])
     assert any("priority confidence" in r for r in _decide(pc=0.5)["review_reasons"])
 
 

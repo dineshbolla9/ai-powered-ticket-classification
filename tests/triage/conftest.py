@@ -1,7 +1,7 @@
 """Fixtures for the web service: a throw-away PostgreSQL database (migrated with Alembic), an app per test
 with the background worker disabled (tests run jobs explicitly with `run_once`), and signed-in users.
 
-Needs PostgreSQL. Locally: `docker compose up -d db` (or set TEST_DATABASE_ADMIN_URL). Skipped with a
+Needs PostgreSQL. Locally: `docker compose --profile service up -d db` (or set TEST_DATABASE_ADMIN_URL). Skipped with a
 clear reason when no server is reachable; CI always provides one.
 """
 
@@ -40,7 +40,9 @@ def database_url():
             name = f"tt_test_{uuid.uuid4().hex[:8]}"
             c.execute(text(f'CREATE DATABASE "{name}"'))
     except OperationalError:
-        pytest.skip("PostgreSQL is not reachable (start it with `docker compose up -d db`)")
+        if os.getenv("TT_REQUIRE_DATABASE"):  # CI: a missing database is a failure, not a skip
+            raise
+        pytest.skip("PostgreSQL is not reachable (start it with `docker compose --profile service up -d db`)")
     url = ADMIN_URL.rsplit("/", 1)[0] + f"/{name}"
     cfg = Config(str(ROOT / "alembic.ini"))
     cfg.attributes["database_url"] = url
