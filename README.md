@@ -102,7 +102,8 @@ column mapping, which need PostgreSQL (`docker compose --profile service up -d d
 `TEST_DATABASE_ADMIN_URL`; they are skipped locally without it). `pytest packages/saas-core/tests` runs the
 27 tests of the shared accounts and organisations package. CI runs all of them against PostgreSQL,
 reproduces the full pipeline on the real dataset (classic models), checks the database migrations, runs
-`ruff`, `pip-audit` and `npm audit`, builds the web app and builds the Docker images.
+`ruff`, `pip-audit` and `npm audit`, builds the web app and the Docker images, and runs browser tests (`tests/e2e`, Playwright) against
+the whole product in Docker.
 
 ## Data and licences
 

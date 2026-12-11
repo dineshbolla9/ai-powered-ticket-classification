@@ -97,6 +97,11 @@ PostgreSQL service (a missing database fails the build instead of skipping), che
 migrations match the models and downgrade cleanly, lints and builds the web app, audits Python and npm
 dependencies, and builds the images.
 
+`tests/e2e` drives the real web app in Chromium (Playwright): sign-up with e-mail verification, sign-in,
+organisation and workspace, upload and mapping, training, evaluation, activation, adding and reviewing a
+ticket, CSV export, insights and workspace deletion, failing on any JavaScript error in the page. CI runs
+it against the full Docker stack. Locally: `E2E_BASE_URL=http://localhost:3100 E2E_MAILHOG_URL=http://localhost:8026 pytest tests/e2e`.
+
 ## What is not done yet
 
 - Not deployed anywhere; no public URL. A production setup is ready and rehearsed ([DEPLOY.md](DEPLOY.md)); hosting needs the owner's approval and may cost money.

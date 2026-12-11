@@ -88,3 +88,32 @@ jobs:
           docker build -t ticket-classifier:ci .
           docker build -f docker/Dockerfile.service -t verenta-ticket-triage-api:ci .
           docker build -t verenta-ticket-triage-web:ci web
+
+  e2e:
+    # The whole product in Docker (PostgreSQL, API, web, MailHog), driven by a real browser.
+    runs-on: ubuntu-latest
+    needs: [test, web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Start the stack with throwaway secrets
+        run: |
+          printf 'POSTGRES_PASSWORD=%s\nAPP_SECRET_KEY=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 32)" > .env
+          docker compose --profile service up -d --build --wait db mail triage-api
+          docker compose --profile service up -d --build triage-web
+          for i in $(seq 1 60); do curl -fs http://localhost:3100/api/health && break; sleep 2; done
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.66.0 pytest==9.2.0 httpx==0.29.0
+          python -m playwright install --with-deps chromium
+      - name: Browser tests
+        env:
+          E2E_BASE_URL: http://localhost:3100
+          E2E_MAILHOG_URL: http://localhost:8026
+        run: pytest -p no:cacheprovider -c /dev/null --rootdir tests/e2e --confcutdir tests/e2e tests/e2e
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose --profile service logs --tail 200 triage-api triage-web
+
