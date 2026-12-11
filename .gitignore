@@ -19,3 +19,4 @@ mlartifacts/
 .DS_Store
 .idea/
 .vscode/
+data/tenants/
