@@ -43,3 +43,20 @@ def test_metrics_and_thresholds():
     curve = coverage_curve(conf, correct)
     assert curve.iloc[0]["coverage"] == 1.0
     assert 0 <= expected_calibration_error(conf, correct) <= 1
+
+
+def test_unreachable_threshold_gets_plain_reason():
+    from ticketclf.policy import review_decision
+
+    result = review_decision(
+        text="Printer on floor 2 is out of toner",
+        queue="Technical Support",
+        queue_confidence=0.99,
+        priority="low",
+        priority_confidence=0.99,
+        queue_threshold=0.9,
+        priority_threshold=1.01,
+    )
+    reasons = " ".join(result["reasons"]) if "reasons" in result else str(result)
+    assert "priority predictions always need review" in reasons
+    assert "101%" not in reasons

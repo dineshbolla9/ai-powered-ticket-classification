@@ -8,7 +8,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-deps . \
+RUN pip install --no-deps -e . \
  && ticketclf download && ticketclf prepare && ticketclf train --no-transformer --no-mlflow
 
 # Stage 2: serving image with the trained bundle and evaluation reports, no training data.
