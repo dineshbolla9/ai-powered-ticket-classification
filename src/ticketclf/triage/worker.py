@@ -146,7 +146,10 @@ def _classify_batch(session, job: Job, ws: Workspace, files: WorkspaceFiles, svc
             created += 1
         session.flush()
     ds.status = "processed"
-    ds.detail = f"{created} tickets classified; {int(empty.sum())} rows skipped because the text was empty."
+    skipped = int(empty.sum())
+    ds.detail = f"{created} {'ticket' if created == 1 else 'tickets'} classified" + (
+        f"; {skipped} {'row' if skipped == 1 else 'rows'} skipped because the text was empty." if skipped else "."
+    )
     job.detail = {"created": created, "skipped_empty_rows": int(empty.sum()), "skipped_rows": (df.loc[empty, "source_row"].head(50).tolist())}
 
 

@@ -20,3 +20,6 @@ mlartifacts/
 .idea/
 .vscode/
 data/tenants/
+deploy/.env.production
+deploy/.env.rehearsal
+backups/

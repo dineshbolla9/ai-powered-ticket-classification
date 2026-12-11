@@ -6,6 +6,7 @@ import re
 
 import numpy as np
 import pandas as pd
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from sklearn.pipeline import Pipeline
 
 
@@ -44,7 +45,9 @@ def top_terms(pipe: Pipeline, n: int = 15) -> pd.DataFrame:
 def word_contributions(pipe: Pipeline, text: str, label: str, n: int = 8) -> list[dict]:
     """Words pushing the prediction towards `label`.
 
-    TF-IDF linear models: exact contribution = tf-idf value x class weight.
+    TF-IDF linear models: exact contribution = tf-idf value x class weight. Terms made only of common
+    English words ("the", "for the") are left out of the list: they carry weight in the model but explain
+    nothing to a reader. The prediction itself is unchanged.
     Other models (e.g. sentence embeddings): occlusion, i.e. the drop in the class
     probability when each word is removed.
     """
@@ -55,13 +58,18 @@ def word_contributions(pipe: Pipeline, text: str, label: str, n: int = 8) -> lis
         x = pipe.named_steps["tfidf"].transform([text]).tocoo()
         vocab = pipe.named_steps["tfidf"].get_feature_names_out()
         contrib = sorted(((vocab[j], float(v * coef[k, j])) for j, v in zip(x.col, x.data, strict=True)), key=lambda t: -t[1])
-        return [{"term": t, "contribution": round(c, 4)} for t, c in contrib[:n] if c > 0]
+        shown = [(t, c) for t, c in contrib if c > 0 and not _only_stop_words(t)]
+        return [{"term": t, "contribution": round(c, 4)} for t, c in shown[:n]]
     return _occlusion(pipe, text, label, n)
+
+
+def _only_stop_words(term: str) -> bool:
+    return all(w in ENGLISH_STOP_WORDS for w in term.split())
 
 
 def _occlusion(pipe: Pipeline, text: str, label: str, n: int) -> list[dict]:
     words = re.findall(r"\w+", text)
-    unique = list(dict.fromkeys(w.lower() for w in words if len(w) > 2))[:60]
+    unique = list(dict.fromkeys(w.lower() for w in words if len(w) > 2 and w.lower() not in ENGLISH_STOP_WORDS))[:60]
     if not unique:
         return []
     k = list(pipe.classes_).index(label)

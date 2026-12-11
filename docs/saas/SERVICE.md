@@ -85,7 +85,7 @@ APP_DATABASE_URL=postgresql+psycopg://USER:PASSWORD@localhost:55433/triage scrip
 API_INTERNAL_URL=http://127.0.0.1:8100 npm --prefix web run dev -- --port 3100
 ```
 
-The API is documented at `/api/docs` while `APP_ENV=development`. Configuration is listed in `.env.example`.
+Production deployment (HTTPS, backups, restore): [DEPLOY.md](DEPLOY.md). The API is documented at `/api/docs` while `APP_ENV=development`. Configuration is listed in `.env.example`.
 
 ## Tests
 
@@ -99,7 +99,7 @@ dependencies, and builds the images.
 
 ## What is not done yet
 
-- Not deployed anywhere; no public URL. Hosting needs the owner's approval and may cost money.
+- Not deployed anywhere; no public URL. A production setup is ready and rehearsed ([DEPLOY.md](DEPLOY.md)); hosting needs the owner's approval and may cost money.
 - No billing. Plans and prices have not been decided.
 - No integrations with ticketing tools (Zendesk, Jira Service Management, ServiceNow, Freshdesk). Tickets
   arrive by form, CSV or the REST API.

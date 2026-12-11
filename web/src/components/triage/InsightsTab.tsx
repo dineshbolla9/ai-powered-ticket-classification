@@ -27,14 +27,14 @@ export default function InsightsTab({ base, version }: { base: string; version: 
       <div className="grid cols-2" style={{ marginTop: "1rem" }}>
         <ChartCard
           title="Tickets per day (last 30 days)"
-          caption="Days without tickets are not shown."
-          chart={<LineChart rows={d.daily} x="day" series={[{ key: "tickets", label: "Tickets", color: "var(--series-1)", format: (v) => num(v) }]} yFormat={(v) => num(v)} />}
+          caption="By the day each ticket was added."
+          chart={<LineChart rows={d.daily} x="day" series={[{ key: "tickets", label: "Tickets", color: "var(--accent)", format: (v) => num(v) }]} yFormat={(v) => num(v)} />}
           table={<DataTable rows={d.daily} columns={[{ key: "day", label: "Day" }, { key: "tickets", label: "Tickets", num: true }]} />}
         />
         <ChartCard
           title="Tickets by queue"
           caption="The confirmed queue where a person reviewed the ticket, otherwise the suggestion."
-          chart={<BarChart rows={d.by_queue} label="queue" value="tickets" format={(v) => num(v)} />}
+          chart={<BarChart rows={d.by_queue} label="queue" value="tickets" format={(v) => num(v)} color="var(--accent)" />}
           table={<DataTable rows={d.by_queue} columns={[{ key: "queue", label: "Queue" }, { key: "tickets", label: "Tickets", num: true }]} />}
         />
       </div>

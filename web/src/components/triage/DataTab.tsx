@@ -152,8 +152,8 @@ function MappingCard({ base, ds, canWrite, onSaved, onClose }: { base: string; d
       {preview.error && <p className="error">{preview.error}</p>}
       {p && (
         <>
-          <h3 style={{ marginTop: "1rem" }}>Preview (saved mapping, first {p.rows.length} of {num(p.rows_total)} rows)</h3>
-          {p.empty_text_rows ? <p className="notice">{num(p.empty_text_rows)} rows have an empty description. They are skipped and counted, not deleted from the file.</p> : null}
+          <h3 style={{ marginTop: "1rem" }}>Preview (first {p.rows.length} of {num(p.rows_total)} rows)</h3>
+          {p.empty_text_rows ? <p className="notice">{num(p.empty_text_rows)} {p.empty_text_rows === 1 ? "row has" : "rows have"} an empty description. {p.empty_text_rows === 1 ? "It is" : "They are"} skipped and counted, not deleted from the file.</p> : null}
           <div className="table-wrap">
             <table>
               <thead><tr><th className="num">Row</th>{fields.map((f) => <th key={f.key}>{f.label}</th>)}</tr></thead>

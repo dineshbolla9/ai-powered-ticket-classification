@@ -26,6 +26,8 @@ cp .env.example .env    # set POSTGRES_PASSWORD and APP_SECRET_KEY
 docker compose --profile service up --build    # http://localhost:3100
 ```
 
+To run it on a server with HTTPS and backups, see [docs/saas/DEPLOY.md](docs/saas/DEPLOY.md).
+
 ## The business problem
 
 Service desks spend time reading each new ticket to decide which team should handle it and how urgent it

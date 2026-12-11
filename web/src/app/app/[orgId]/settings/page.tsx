@@ -15,9 +15,9 @@ interface AuditEvent { id: number; action: string; actor_user_id: string | null;
 
 const ROLES: Role[] = ["viewer", "analyst", "admin", "owner"];
 const ROLE_HELP: Record<Role, string> = {
-  viewer: "read dashboards and exports",
-  analyst: "also upload data and confirm mappings",
-  admin: "also manage workspaces, members, API keys and the audit log",
+  viewer: "read tickets, models, insights and exports",
+  analyst: "also add and review tickets, upload files and train models",
+  admin: "also activate models and manage workspaces, members, API keys and the audit log",
   owner: "also delete the organisation",
 };
 
@@ -155,13 +155,13 @@ function ApiKeys({ base }: { base: string }) {
   return (
     <section className="card">
       <h2>API keys</h2>
-      <p className="muted small">For BI tools and scripts. Send the key in the <code>X-API-Key</code> header. Keys can read or load data in this organisation only, and can never manage members, keys or the organisation.</p>
+      <p className="muted small">For your help desk, scripts or reporting tools. Send the key in the <code>X-API-Key</code> header; an analyst key can send tickets for classification (<code>POST …/workspaces/&#123;id&#125;/tickets</code>, see the API documentation). Keys work in this organisation only and can never manage members, keys or the organisation.</p>
       <form className="row" onSubmit={create} style={{ alignItems: "flex-end" }}>
-        <div style={{ flex: 2 }}><label htmlFor="kn">Name</label><input id="kn" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Power BI refresh" /></div>
+        <div style={{ flex: 2 }}><label htmlFor="kn">Name</label><input id="kn" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Help desk integration" /></div>
         <div style={{ flex: 1 }}>
           <label htmlFor="kr">Access</label>
           <select id="kr" value={keyRole} onChange={(e) => setKeyRole(e.target.value as Role)}>
-            <option value="viewer">viewer (read)</option><option value="analyst">analyst (read + upload)</option>
+            <option value="viewer">viewer (read)</option><option value="analyst">analyst (read + send tickets)</option>
           </select>
         </div>
         <button className="primary" disabled={act.busy}>Create key</button>
@@ -264,7 +264,7 @@ function DeleteOrg({ base, name }: { base: string; name: string }) {
   return (
     <form className="card" onSubmit={submit} style={{ maxWidth: 560 }}>
       <h2>Delete organisation</h2>
-      <p className="muted small">Permanently deletes every workspace, uploaded file, analytics warehouse, invitation and API key of this organisation. The audit log entries are kept. This cannot be undone.</p>
+      <p className="muted small">Permanently deletes every workspace, uploaded file, model, ticket, invitation and API key of this organisation. The audit log entries are kept. This cannot be undone.</p>
       <div className="field"><label htmlFor="del">Type the organisation name to confirm</label><input id="del" value={typed} onChange={(e) => setTyped(e.target.value)} /></div>
       {act.error && <p className="error">{act.error}</p>}
       <button className="danger" disabled={act.busy || typed !== name || !name}>Delete organisation</button>

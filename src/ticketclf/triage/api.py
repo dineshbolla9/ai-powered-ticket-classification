@@ -719,9 +719,14 @@ def build_router(core: Core, svc: ServiceSettings) -> APIRouter:
                 select(queue_col, func.count()).where(*base, queue_col.is_not(None)).group_by(queue_col).order_by(func.count().desc())
             )
         ).all()
-        since = datetime.now(UTC) - timedelta(days=30)
-        day = func.date_trunc("day", Ticket.created_at)
+        today = datetime.now(UTC).date()
+        first_day = today - timedelta(days=29)
+        since = datetime(first_day.year, first_day.month, first_day.day, tzinfo=UTC)
+        day = func.date(func.timezone("UTC", Ticket.created_at))
         daily = (await session.execute(select(day, func.count()).where(*base, Ticket.created_at >= since).group_by(day).order_by(day))).all()
+
+        per_day = dict(daily)
+        days = [first_day + timedelta(days=i) for i in range(30)]
 
         def rate(a, b):
             return round(a / b, 4) if b else None
@@ -741,7 +746,8 @@ def build_router(core: Core, svc: ServiceSettings) -> APIRouter:
                 for v, n, rv, qa, pa, nr in per_model
             ],
             "by_queue": [{"queue": q, "tickets": n} for q, n in by_queue],
-            "daily": [{"day": d.date().isoformat(), "tickets": n} for d, n in daily],
+            # every one of the last 30 days, with 0 where no ticket arrived (UTC days)
+            "daily": [{"day": d.isoformat(), "tickets": per_day.get(d, 0)} for d in days],
             "note": "Agreement = share of reviewed tickets where the person kept the model's suggestion. "
             "It is measured only on tickets people reviewed, which are mostly the uncertain ones.",
         }

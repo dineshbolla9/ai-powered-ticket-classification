@@ -130,6 +130,9 @@ async def test_full_flow_upload_train_activate_classify_review(alice, work, svc)
     t = r.json()
     assert r.status_code == 201 and t["source"] == "manual" and t["model_version"] == model["version"]
     assert 0 <= t["queue_confidence"] <= 1 and t["evidence"]["queue"]
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+    assert not any(all(w in ENGLISH_STOP_WORDS for w in e["term"].split()) for e in t["evidence"]["queue"])
     assert t["status"] == ("needs_review" if t["review_reasons"] else "suggested")
 
     other = next(c for c in q["classes"] if c != t["predicted_queue"])
@@ -142,6 +145,7 @@ async def test_full_flow_upload_train_activate_classify_review(alice, work, svc)
 
     stats = (await alice.client.get(f"{base}/stats")).json()
     assert stats["total"] == 2 and stats["by_status"]["confirmed"] == 1
+    assert len(stats["daily"]) == 30 and stats["daily"][-1]["tickets"] == 2 and sum(d["tickets"] for d in stats["daily"]) == 2
     row = stats["by_model"][0]
     assert row["reviewed"] == 1 and row["queue_agreement"] == 0.0
 
@@ -167,6 +171,8 @@ async def test_batch_classification_skips_and_reports_empty_rows(alice, work):
     assert work() == 1
     job = (await alice.client.get(f"{base}/jobs")).json()[0]
     assert job["status"] == "succeeded" and job["detail"]["created"] == 2 and job["detail"]["skipped_rows"] == [4]
+    listed = next(d for d in (await alice.client.get(f"{base}/datasets")).json() if d["id"] == ds["id"])
+    assert listed["detail"] == "2 tickets classified; 1 row skipped because the text was empty."
     page = (await alice.client.get(f"{base}/tickets", params={"q": "VPN"})).json()
     assert page["total"] == 1 and page["items"][0]["external_id"] == "INC1" and page["items"][0]["source"] == "batch"
     assert (await alice.client.get(f"{base}/tickets", params={"q": "100%"})).json()["total"] == 0  # wildcard is literal

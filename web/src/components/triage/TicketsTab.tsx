@@ -47,6 +47,7 @@ export default function TicketsTab({ ws, base, canWrite, version }: { ws: Worksp
               <input id="q" value={q} maxLength={200} onChange={(e) => setQ(e.target.value)} placeholder="e.g. VPN" />
             </div>
             <button>Search</button>
+            <a className="button" href={`${base}/tickets/export.csv${qs({ status: status || undefined })}`} download>Export CSV</a>
           </form>
           {list.error && <p className="error">{list.error}</p>}
           {list.data && list.data.total === 0 && (
@@ -146,7 +147,7 @@ function TicketDetail({ base, id, canWrite, onReviewed, onOpen }: { base: string
             </tbody>
           </table>
           {t.review_reasons.length > 0 && (
-            <div className="notice"><strong>Why a person should check this:</strong><ul style={{ margin: "0.3rem 0 0", paddingLeft: "1.2rem" }}>{t.review_reasons.map((r) => <li key={r}>{r}</li>)}</ul></div>
+            <div className="notice"><strong>{t.status === "confirmed" ? "It was flagged for review because:" : "Why a person should check this:"}</strong><ul style={{ margin: "0.3rem 0 0", paddingLeft: "1.2rem" }}>{t.review_reasons.map((r) => <li key={r}>{r}</li>)}</ul></div>
           )}
           {!!t.evidence?.queue.length && (
             <div>
