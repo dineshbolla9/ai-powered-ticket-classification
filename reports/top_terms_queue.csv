@@ -1,0 +1,151 @@
+class,rank,term,weight
+Billing and Payments,1,billing,30.8661
+Billing and Payments,2,payment,13.1706
+Billing and Payments,3,pricing,7.9573
+Billing and Payments,4,the billing,7.9085
+Billing and Payments,5,charges,6.8382
+Billing and Payments,6,invoice,6.2863
+Billing and Payments,7,subscription,5.281
+Billing and Payments,8,with security,5.1205
+Billing and Payments,9,services,5.0276
+Billing and Payments,10,data which,5.0224
+Billing and Payments,11,account,4.9624
+Billing and Payments,12,pricing and,4.6894
+Billing and Payments,13,invoices,4.647
+Billing and Payments,14,the methods,4.4887
+Billing and Payments,15,billing system,4.2454
+Customer Service,1,security concerns,5.4703
+Customer Service,2,digital campaigns,5.1172
+Customer Service,3,analytics services,4.9254
+Customer Service,4,appreciate guidance,4.797
+Customer Service,5,user,4.755
+Customer Service,6,growth would,4.661
+Customer Service,7,support would,4.6049
+Customer Service,8,client data,4.5903
+Customer Service,9,services can,4.4873
+Customer Service,10,the medical,4.397
+Customer Service,11,project performance,4.1826
+Customer Service,12,integrating saas,4.1533
+Customer Service,13,experiencing problems,4.1
+Customer Service,14,data infrastructure,4.0763
+Customer Service,15,on practices,4.0405
+General Inquiry,1,the server,5.966
+General Inquiry,2,engagement,5.7233
+General Inquiry,3,enhance,5.7061
+General Inquiry,4,inquiry could,5.4978
+General Inquiry,5,services in,5.0347
+General Inquiry,6,investment tactics,4.9515
+General Inquiry,7,on medical,4.8142
+General Inquiry,8,optimize investment,4.7306
+General Inquiry,9,technology,4.7237
+General Inquiry,10,server,4.3921
+General Inquiry,11,information need,4.1077
+General Inquiry,12,share relevant,4.0341
+General Inquiry,13,digital ad,3.9919
+General Inquiry,14,data security,3.9053
+General Inquiry,15,analytics is,3.8667
+Human Resources,1,employee,11.4388
+Human Resources,2,detected security,6.5098
+Human Resources,3,onboarding,5.4228
+Human Resources,4,hr,5.3374
+Human Resources,5,the software,5.1422
+Human Resources,6,data compromise,4.8844
+Human Resources,7,systems security,4.7527
+Human Resources,8,update data,4.5198
+Human Resources,9,secure access,4.3887
+Human Resources,10,support required,4.2746
+Human Resources,11,today,4.2724
+Human Resources,12,detected,4.26
+Human Resources,13,epson,4.1645
+Human Resources,14,is risk,4.1376
+Human Resources,15,php with,4.002
+IT Support,1,website,5.5697
+IT Support,2,quickbooks data,5.2546
+IT Support,3,of digital,5.0508
+IT Support,4,user authentication,4.6042
+IT Support,5,deploy,4.4091
+IT Support,6,detected unauthorised,4.3368
+IT Support,7,digital tools,4.3351
+IT Support,8,system,4.2805
+IT Support,9,in project,4.2752
+IT Support,10,latest software,4.2697
+IT Support,11,checking the,4.2646
+IT Support,12,and engagement,4.2452
+IT Support,13,devices,4.1948
+IT Support,14,specifications,4.1915
+IT Support,15,settings for,4.132
+Product Support,1,firmware,5.9112
+Product Support,2,and,5.3853
+Product Support,3,integration capabilities,5.3533
+Product Support,4,incident security,5.0462
+Product Support,5,enhance digital,4.7559
+Product Support,6,and crashes,4.7524
+Product Support,7,and protect,4.7357
+Product Support,8,analytics am,4.4502
+Product Support,9,to integration,4.431
+Product Support,10,shopware,4.4182
+Product Support,11,improve security,4.328
+Product Support,12,task,4.3136
+Product Support,13,campaign metrics,4.1894
+Product Support,14,dashboard this,4.1701
+Product Support,15,difficulties in,4.1256
+Returns and Exchanges,1,returns,13.2522
+Returns and Exchanges,2,return,6.9601
+Returns and Exchanges,3,models,5.5087
+Returns and Exchanges,4,medical security,5.0153
+Returns and Exchanges,5,incorrect,4.9233
+Returns and Exchanges,6,investment returns,4.7393
+Returns and Exchanges,7,campaigns the,4.7218
+Returns and Exchanges,8,processes encountered,4.5502
+Returns and Exchanges,9,breach reported,4.5239
+Returns and Exchanges,10,product,4.4976
+Returns and Exchanges,11,details is,4.4287
+Returns and Exchanges,12,supply comprehensive,4.387
+Returns and Exchanges,13,brand engagement,4.3752
+Returns and Exchanges,14,detailed insights,4.3279
+Returns and Exchanges,15,investment,4.3187
+Sales and Pre-Sales,1,sales,9.3576
+Sales and Pre-Sales,2,solutions that,5.3334
+Sales and Pre-Sales,3,solutions,5.2472
+Sales and Pre-Sales,4,pricing,4.7762
+Sales and Pre-Sales,5,client,4.7608
+Sales and Pre-Sales,6,financial,4.6801
+Sales and Pre-Sales,7,analytics solutions,4.5788
+Sales and Pre-Sales,8,into digital,4.4626
+Sales and Pre-Sales,9,facing integration,4.3096
+Sales and Pre-Sales,10,hospital infrastructure,4.2416
+Sales and Pre-Sales,11,marketing need,4.1745
+Sales and Pre-Sales,12,integration,4.1302
+Sales and Pre-Sales,13,typo3,4.1077
+Sales and Pre-Sales,14,growth strategies,4.1067
+Sales and Pre-Sales,15,meet,4.1008
+Service Outages and Maintenance,1,service,18.1196
+Service Outages and Maintenance,2,maintenance,12.575
+Service Outages and Maintenance,3,outages,10.2907
+Service Outages and Maintenance,4,outage,9.6353
+Service Outages and Maintenance,5,service outage,7.6636
+Service Outages and Maintenance,6,disruption,7.551
+Service Outages and Maintenance,7,network,6.9831
+Service Outages and Maintenance,8,disruptions,5.9367
+Service Outages and Maintenance,9,service interruptions,5.1865
+Service Outages and Maintenance,10,growth thank,5.1072
+Service Outages and Maintenance,11,impacting,4.9941
+Service Outages and Maintenance,12,and safeguard,4.9356
+Service Outages and Maintenance,13,services,4.8827
+Service Outages and Maintenance,14,service outages,4.8562
+Service Outages and Maintenance,15,windows security,4.7433
+Technical Support,1,technical,5.7261
+Technical Support,2,optimization thank,5.6667
+Technical Support,3,crashes,4.7043
+Technical Support,4,correctly,4.6436
+Technical Support,5,facing connectivity,4.6313
+Technical Support,6,growth and,4.5309
+Technical Support,7,investment metrics,4.2877
+Technical Support,8,restarting,4.143
+Technical Support,9,and updating,4.1379
+Technical Support,10,pipeline,4.1123
+Technical Support,11,conflicting,4.0932
+Technical Support,12,microsoft teams,4.0525
+Technical Support,13,database,3.9574
+Technical Support,14,provider system,3.9322
+Technical Support,15,information or,3.9277

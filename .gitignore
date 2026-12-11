@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+# data, models and experiment tracking are reproducible and not committed
+data/raw/
+data/processed/
+models/
+mlflow.db
+mlruns/
+mlartifacts/
+*.part
+.env
+.claude/
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,7 @@
+actual,predicted,tickets
+medium,high,305
+high,medium,280
+low,medium,185
+medium,low,156
+high,low,132
+low,high,116

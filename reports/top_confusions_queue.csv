@@ -1,0 +1,11 @@
+actual,predicted,tickets
+IT Support,Technical Support,126
+Technical Support,Product Support,115
+Customer Service,Technical Support,113
+Product Support,Technical Support,109
+Product Support,Customer Service,92
+Technical Support,IT Support,78
+Technical Support,Customer Service,74
+Customer Service,Product Support,64
+Product Support,IT Support,37
+Customer Service,IT Support,37

@@ -1,0 +1,15 @@
+group_by,group,accuracy,tickets
+type,Change,0.4775,222
+type,Incident,0.5502,947
+type,Problem,0.4641,515
+type,Request,0.4523,650
+queue,Billing and Payments,0.5088,228
+queue,Customer Service,0.4186,344
+queue,General Inquiry,0.4412,34
+queue,Human Resources,0.48,50
+queue,IT Support,0.5036,278
+queue,Product Support,0.4943,439
+queue,Returns and Exchanges,0.4444,117
+queue,Sales and Pre-Sales,0.3108,74
+queue,Service Outages and Maintenance,0.5638,94
+queue,Technical Support,0.5562,676

@@ -1,0 +1,2 @@
+# Experiment tracking and model registry
+mlflow==3.18.1

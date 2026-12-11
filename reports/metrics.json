@@ -1,0 +1,72 @@
+{
+  "version": "20261211-ad2a0b37",
+  "trained_at": "2026-12-11T04:16:16+00:00",
+  "dataset": "Tobi Bueck, 'customer-support-tickets' (synthetic), Hugging Face, CC BY-NC 4.0, doi:10.57967/hf/6184",
+  "dataset_sha256": "f187c090e59581c2bbf3aa1377c8db4dd647464ecf2ae51bf8966e42e0ed6bc0",
+  "split_sizes": {
+    "train": 11669,
+    "val": 2334,
+    "test": 2334
+  },
+  "summary": {
+    "queue": {
+      "model": "tfidf_logreg",
+      "params": {
+        "C": 64.0,
+        "class_weight": "balanced"
+      },
+      "validation": {
+        "accuracy": 0.4541559554413025,
+        "precision_macro": 0.4968142131546086,
+        "recall_macro": 0.39437819060520174,
+        "f1_macro": 0.4263667969335046,
+        "f1_weighted": 0.4533775335676692
+      },
+      "test": {
+        "accuracy": 0.43573264781491,
+        "precision_macro": 0.50389198374666,
+        "recall_macro": 0.3913822601896335,
+        "f1_macro": 0.4247973398074322,
+        "f1_weighted": 0.4342939249586448
+      },
+      "test_ece": 0.18001789273804292,
+      "review_threshold": 0.94,
+      "target_auto_accuracy": 0.85,
+      "test_auto_coverage": 0.10025706940874037,
+      "test_auto_accuracy": 0.8376068376068376,
+      "majority_class_accuracy": 0.28963153384747214
+    },
+    "priority": {
+      "model": "tfidf_logreg",
+      "params": {
+        "C": 64.0,
+        "class_weight": "balanced"
+      },
+      "validation": {
+        "accuracy": 0.5077120822622108,
+        "precision_macro": 0.4825263804932183,
+        "recall_macro": 0.4837594943791212,
+        "f1_macro": 0.4828318226333999,
+        "f1_weighted": 0.5067958199224142
+      },
+      "test": {
+        "accuracy": 0.49700085689802914,
+        "precision_macro": 0.46910223262605655,
+        "recall_macro": 0.46832461014222765,
+        "f1_macro": 0.4686842059597285,
+        "f1_weighted": 0.49643892370423776
+      },
+      "test_ece": 0.261338115304059,
+      "review_threshold": 1.01,
+      "target_auto_accuracy": 0.75,
+      "test_auto_coverage": 0.0,
+      "test_auto_accuracy": null,
+      "majority_class_accuracy": 0.4194515852613539
+    }
+  },
+  "environment": {
+    "python": "3.13.17",
+    "scikit_learn": "1.10.0"
+  },
+  "intended_use": "Decision support for routing English support tickets. Not for autonomous ticket handling."
+}

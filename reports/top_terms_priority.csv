@@ -1,0 +1,46 @@
+class,rank,term,weight
+high,1,severe,6.1869
+high,2,analytics platform,5.8761
+high,3,technical,5.6515
+high,4,scalable project,5.5276
+high,5,data integrity,5.4569
+high,6,platform to,5.2723
+high,7,breach healthcare,5.2404
+high,8,outage,5.1877
+high,9,critical,5.1848
+high,10,failure,5.1832
+high,11,hospital solutions,5.1043
+high,12,optimization thank,5.0725
+high,13,failures in,4.9862
+high,14,system and,4.9301
+high,15,system crashes,4.9076
+low,1,intermittent,6.946
+low,2,sporadic,6.8359
+low,3,security concerns,6.4976
+low,4,additional security,6.1629
+low,5,impacting digital,5.951
+low,6,connections but,5.8471
+low,7,alert,5.4611
+low,8,how digital,5.4257
+low,9,likely,5.3102
+low,10,updates to,5.2988
+low,11,digital campaigns,5.0913
+low,12,improvement we,5.0062
+low,13,that the,4.972
+low,14,the healthcare,4.9403
+low,15,subscription,4.9117
+medium,1,into scalable,5.5705
+medium,2,update data,5.3884
+medium,3,optimization tools,5.3103
+medium,4,enhance digital,4.7857
+medium,5,sporadic outages,4.7474
+medium,6,trends,4.6885
+medium,7,settings but,4.6359
+medium,8,enhancing security,4.5996
+medium,9,misconfiguration,4.5519
+medium,10,collaboration,4.5495
+medium,11,in billing,4.4443
+medium,12,to system,4.3958
+medium,13,in api,4.2519
+medium,14,permissions and,4.2514
+medium,15,applications have,4.2482

@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    image: ticket-classifier:latest
+    ports: ["8000:8000"]
+  ui:
+    image: ticket-classifier:latest
+    depends_on: [api]
+    command: streamlit run app/streamlit_app.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false
+    ports: ["8501:8501"]
+    healthcheck:
+      disable: true

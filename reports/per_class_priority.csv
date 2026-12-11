@@ -1,0 +1,4 @@
+class,precision,recall,f1,support
+high,0.5394,0.5448,0.5421,905
+low,0.341,0.3311,0.336,450
+medium,0.527,0.5291,0.528,979
