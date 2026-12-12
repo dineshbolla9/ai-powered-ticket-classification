@@ -122,3 +122,7 @@ the whole product in Docker.
 - Labels in the dataset are noisy; priority in particular is subjective.
 - Confidence is poorly calibrated (test ECE 0.18 for queue, 0.26 for priority), which is why the review
   threshold is set conservatively.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](ROADMAP.md) and the [security policy](SECURITY.md).
