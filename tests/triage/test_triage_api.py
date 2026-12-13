@@ -20,7 +20,7 @@ pytestmark = pytest.mark.asyncio
 
 
 def labelled_bytes(n: int | None = None) -> bytes:
-    """The committed sample (CC BY-NC 4.0, used here for non-commercial tests) with a customer's column names."""
+    """The committed synthetic sample (MIT, see ticketclf.synthetic) with a customer's column names."""
     df = pd.read_csv(FIXTURE)
     df = df[df.language == "en"]
     if n:
