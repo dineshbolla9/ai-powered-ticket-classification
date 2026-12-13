@@ -108,6 +108,18 @@ def _round(d: dict) -> dict:
     return {k: round(v, 4) if isinstance(v, float) else v for k, v in d.items()}
 
 
+def _confidence_distribution(confidence: np.ndarray, bins: int = 10) -> dict[str, int | float]:
+    hist, _ = np.histogram(confidence, bins=bins, range=(0, 1))
+    total = float(len(confidence))
+    mean_val = float(confidence.mean())
+    median_val = float(np.median(confidence))
+    result: dict[str, int | float] = {f"bin_{i}": int(c) for i, c in enumerate(hist)}
+    result["total"] = total
+    result["mean"] = mean_val
+    result["median"] = median_val
+    return result
+
+
 def train_workspace_models(prepared: PreparedTraining, target_accuracy: dict[str, float]) -> tuple[dict, dict]:
     """Returns (bundle for `Predictor`, JSON-safe evaluation report)."""
     data = prepared.data
@@ -154,6 +166,11 @@ def train_workspace_models(prepared: PreparedTraining, target_accuracy: dict[str
             "test_share_without_review": round(float(auto.mean()), 4),
             "test_accuracy_without_review": round(float(test_correct[auto].mean()), 4) if auto.any() else None,
             "latency": _round(latency(pipe, x_test, single_n=min(100, len(x_test)))),
+            "confidence_distribution": dict(
+                **_confidence_distribution(test_conf, bins=10),
+                mean=float(test_conf.mean()),
+                median=float(__import__("numpy").median(test_conf)),
+            ),
         }
     data_sha = hashlib.sha256("\n".join(data["text"] + "\t" + data["queue"] + "\t" + data["priority"]).encode()).hexdigest()
     version = f"{started:%Y%m%d-%H%M%S}-{data_sha[:6]}"
