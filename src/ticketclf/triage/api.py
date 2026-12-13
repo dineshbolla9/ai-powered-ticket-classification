@@ -69,6 +69,7 @@ class ModelSummary(BaseModel):
     queue_f1_macro: float | None
     priority_f1_macro: float | None
     beats_baseline: dict[str, bool] | None
+    drift: dict[str, dict | None] | None = None
 
 
 class WorkspaceOut(BaseModel):
@@ -162,6 +163,12 @@ def safe_filename(name: str | None) -> str:
 def _summary(mv: ModelVersion, active_id: uuid.UUID | None) -> ModelSummary:
     rep = mv.report or {}
     t = rep.get("targets", {})
+    drift = None
+    if t:
+        queue_drift = t.get("queue", {}).get("drift")
+        priority_drift = t.get("priority", {}).get("drift")
+        if queue_drift or priority_drift:
+            drift = {"queue": queue_drift, "priority": priority_drift}
     return ModelSummary(
         id=mv.id,
         version=mv.version,
@@ -175,7 +182,64 @@ def _summary(mv: ModelVersion, active_id: uuid.UUID | None) -> ModelSummary:
         queue_f1_macro=t.get("queue", {}).get("test", {}).get("f1_macro"),
         priority_f1_macro=t.get("priority", {}).get("test", {}).get("f1_macro"),
         beats_baseline={k: v.get("beats_baseline", False) for k, v in t.items()} if t else None,
+        drift=drift,
     )
+
+
+def _drift_info(mv: ModelVersion, previous_report: dict | None) -> dict | None:
+    """Compute drift between current model's confidence distribution and previous model's."""
+    if previous_report is None:
+        return None
+    curr = mv.report or {}
+    prev = previous_report
+    curr_dist = (curr.get("targets", {}) or {}).get("queue", {}).get("confidence_distribution")
+    prev_dist = prev.get("targets", {}).get("queue", {}).get("confidence_distribution")
+    if curr_dist is None or prev_dist is None:
+        return None
+    return {
+        "queue": {
+            "mean_shift": _mean_shift(curr_dist, prev_dist),
+            "distribution_change": _distribution_change(curr_dist, prev_dist),
+        }
+    }
+
+
+def _mean_shift(curr: dict[str, int | float], prev: dict[str, int | float]) -> float | None:
+    """Compute approximate mean shift from bin distributions."""
+    curr_mean = curr.get("mean")
+    prev_mean = prev.get("mean")
+    if curr_mean is not None and prev_mean is not None:
+        return round(curr_mean - prev_mean, 4)
+    return None
+
+
+def _distribution_change(curr: dict[str, int | float], prev: dict[str, int | float]) -> dict[str, int | None]:
+    """Compute per-bin differences between two histograms."""
+    result = {}
+    for key in set(curr.keys()) | set(prev.keys()):
+        c = curr.get(key, 0)
+        p = prev.get(key, 0)
+        if c != p:
+            result[key] = c - p
+    return result
+
+
+def _drift_info(mv: ModelVersion, previous_report: dict | None) -> dict | None:
+    """Compute drift between current model's confidence distribution and previous model's."""
+    if previous_report is None:
+        return None
+    curr = mv.report or {}
+    prev = previous_report
+    curr_dist = (curr.get("targets", {}) or {}).get("queue", {}).get("confidence_distribution")
+    prev_dist = prev.get("targets", {}).get("queue", {}).get("confidence_distribution")
+    if curr_dist is None or prev_dist is None:
+        return None
+    return {
+        "queue": {
+            "mean_shift": _mean_shift(curr_dist, prev_dist),
+            "distribution_change": _distribution_change(curr_dist, prev_dist),
+        }
+    }
 
 
 def _ticket_out(t: Ticket) -> TicketOut:
@@ -487,7 +551,13 @@ def build_router(core: Core, svc: ServiceSettings) -> APIRouter:
     async def model_report(ws_id: uuid.UUID, model_id: uuid.UUID, ctx: OrgContext = ctx_dep("data:read"), session: AsyncSession = session_dep):
         ws = await get_ws(session, ctx, ws_id)
         mv = await get_owned(session, ModelVersion, ctx, ws, model_id)
-        return {"summary": _summary(mv, ws.active_model_id).model_dump(mode="json"), "report": mv.report}
+        previous_mv = (
+            await session.execute(select(ModelVersion).where(ModelVersion.id == ws.active_model_id, ModelVersion.org_id == ws.org_id))
+            .scalar_one_or_none()
+        ) if ws.active_model_id and ws.active_model_id != mv.id else None
+        previous_report = previous_mv.report if previous_mv else None
+        drift = _drift_info(mv, previous_report)
+        return {"summary": _summary(mv, ws.active_model_id).model_dump(mode="json"), "report": mv.report, "drift": drift}
 
     @r.post("/{ws_id}/models/{model_id}/activate", response_model=WorkspaceOut)
     async def activate(
@@ -498,8 +568,16 @@ def build_router(core: Core, svc: ServiceSettings) -> APIRouter:
         mv = await get_owned(session, ModelVersion, ctx, ws, model_id)
         if mv.status != "ready":
             raise HTTPException(409, "Only a successfully trained model can be activated")
-        previous = ws.active_model_id
+        previous_model_id = ws.active_model_id
+        previous_mv = (
+            await session.execute(select(ModelVersion).where(ModelVersion.id == previous_model_id, ModelVersion.org_id == ws.org_id))
+            .scalar_one_or_none()
+        ) if previous_model_id else None
+        previous_report = previous_mv.report if previous_mv else None
         ws.active_model_id, mv.activated_at = mv.id, datetime.now(UTC)
+        drift = _drift_info(mv, previous_report)
+        if drift:
+            mv.report = _add_drift_to_report(mv.report, drift)
         pending = (
             await session.execute(select(func.count()).select_from(Ticket).where(Ticket.workspace_id == ws.id, Ticket.status == "unclassified"))
         ).scalar_one()
@@ -511,11 +589,22 @@ def build_router(core: Core, svc: ServiceSettings) -> APIRouter:
             **act(ctx),
             target_type="model",
             target_id=mv.id,
-            details={"version": mv.version, "previous_model_id": str(previous) if previous else None},
+            details={"version": mv.version, "previous_model_id": str(previous_model_id) if previous_model_id else None},
             ip=request_ip(request),
         )
         await session.commit()
         return await ws_out(session, ws)
+
+
+def _add_drift_to_report(report: dict, drift: dict) -> dict:
+    """Merge drift metrics into the model's report under a 'drift' key."""
+    targets = report.get("targets", {}) or {}
+    for target_name, target_drift in drift.items():
+        if target_name not in targets:
+            targets[target_name] = {}
+        targets[target_name]["drift"] = target_drift
+    report["targets"] = targets
+    return report
 
     # ---- tickets --------------------------------------------------------------------------------
 
