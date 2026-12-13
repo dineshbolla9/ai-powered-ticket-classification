@@ -21,7 +21,7 @@ import pytest
 
 BASE = os.getenv("E2E_BASE_URL", "").rstrip("/")
 MAILHOG = os.getenv("E2E_MAILHOG_URL", "http://localhost:8026").rstrip("/")
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "sample_tickets.csv"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "synthetic_tickets.csv"
 
 pytestmark = pytest.mark.skipif(not BASE, reason="set E2E_BASE_URL to run the browser tests")
 

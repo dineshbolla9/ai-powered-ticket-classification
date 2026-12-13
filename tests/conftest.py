@@ -9,7 +9,7 @@ import pytest
 from ticketclf.config import Settings
 from ticketclf.data import prepare
 
-FIXTURE = Path(__file__).parent / "fixtures" / "sample_tickets.csv"
+FIXTURE = Path(__file__).parent / "fixtures" / "synthetic_tickets.csv"
 
 
 @pytest.fixture(scope="session")
