@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-The MIT licence covers the code only.
-
-Data: "customer-support-tickets" by Tobi Bueck (Hugging Face, doi:10.57967/hf/6184),
-a SYNTHETIC dataset licensed CC BY-NC 4.0 (attribution, non-commercial). The file
-tests/fixtures/sample_tickets.csv is a 920-row unmodified sample of that dataset,
-redistributed under the same CC BY-NC 4.0 terms. Models trained on this data, and
-the evaluation reports in reports/, should be used for non-commercial purposes only.
