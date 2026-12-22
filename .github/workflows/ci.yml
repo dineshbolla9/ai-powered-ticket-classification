@@ -57,7 +57,12 @@ jobs:
           ticketclf train --no-transformer
           pytest tests/test_saved_model.py
       - name: Dependency vulnerability audit
-        run: pip-audit -r requirements.txt -r requirements-mlops.txt -r <(grep -v -E '^-(e|r) ' requirements-service.txt)   # transformer extras audited locally (make audit)
+        run: |
+          # One documented exception: Pillow CVE-2026-137940 has no patched release yet (docs/security-exceptions.md).
+          # The guard fails this step when a fix appears, or when any other vulnerability ID is ignored.
+          python scripts/check_security_exceptions.py
+          # Transformer extras are audited locally (make audit).
+          pip-audit -r requirements.txt -r requirements-mlops.txt -r <(grep -v -E '^-(e|r) ' requirements-service.txt) --ignore-vuln CVE-2026-137940
 
   web:
     runs-on: ubuntu-latest

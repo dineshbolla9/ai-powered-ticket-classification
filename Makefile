@@ -27,5 +27,6 @@ mlflow:
 	$(BIN)/mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 docker:
 	docker compose up --build
-audit:
-	$(BIN)/pip-audit -r requirements.txt -r requirements-mlops.txt -r requirements-transformer.txt
+audit:  # see docs/security-exceptions.md for the one documented exception
+	$(BIN)/python scripts/check_security_exceptions.py
+	$(BIN)/pip-audit -r requirements.txt -r requirements-mlops.txt -r requirements-transformer.txt --ignore-vuln CVE-2026-137940
