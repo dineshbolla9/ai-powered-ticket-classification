@@ -1,5 +1,9 @@
 # AI-Powered Ticket Classification
 
+[![CI](https://github.com/dineshbolla9/ai-powered-ticket-classification/actions/workflows/ci.yml/badge.svg)](https://github.com/dineshbolla9/ai-powered-ticket-classification/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**[Try the classifier demo](https://dineshbolla9.github.io/demos/#ticket-classifier)** (runs in your browser, labelled demonstration data) · **[Case study](https://dineshbolla9.github.io/projects/ai-powered-ticket-classification/)** · **[Portfolio](https://dineshbolla9.github.io)**
+
 Suggests a **queue** (10 categories) and a **priority** (low / medium / high) for support tickets from
 their subject and body, with a confidence score and a human-review decision for every prediction.
 
@@ -9,6 +13,8 @@ Maintained by **Dinesh Bolla** ([@dineshbolla9](https://github.com/dineshbolla9)
 > It is trained on a **synthetic, non-commercially licensed** dataset, so the results show how the method
 > performs on that data, not how it would perform on a real service desk. It must not be used to close or
 > answer customer tickets without a person approving them.
+
+![Classifying a ticket: suggested queue and priority, confidence, human-review flag and the words behind the suggestion](docs/screenshots/01_classify_ticket.webp)
 
 ## Verenta Ticket Triage: the web product
 
